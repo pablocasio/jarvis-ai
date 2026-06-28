@@ -1,0 +1,24 @@
+services:
+  jarvis-backend:
+    build:
+      context: ./backend
+      dockerfile: ../docker/backend.Dockerfile
+    container_name: jarvis-backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - JARVIS_ENV=production
+
+  jarvis-web:
+    build:
+      context: ./apps/web
+      dockerfile: ../../docker/web.Dockerfile
+    container_name: jarvis-web
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+    depends_on:
+      - jarvis-backend

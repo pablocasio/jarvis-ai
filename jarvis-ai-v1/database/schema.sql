@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS command_logs (
+  id SERIAL PRIMARY KEY,
+  command_text TEXT NOT NULL,
+  result_type VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
